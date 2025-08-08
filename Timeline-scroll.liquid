@@ -1,0 +1,289 @@
+<style>
+    .timeline{
+       background: #ECE5DC;
+    }
+  .timeline-wrapper {
+    display: flex;
+    margin: 0 auto;
+    padding: 90px 15px;
+    flex-wrap: wrap;
+    gap: 100px;
+  }
+
+  .timeline-content {
+    position: relative;
+    flex: 1;
+  }
+
+  .timeline-heading h2 {
+    font-weight: 500;
+    margin: 0 0 55px;
+    max-width: 95%;
+  }
+  .timeline-step-group {
+    position: relative;
+    margin-left: 20px;
+  }
+
+  .timeline-step-group .timeline-line-fill {
+    position: absolute;
+    top: 2%;
+    left: -1.2%;
+    width: 1px;
+    height: 0%;
+    background: #33333333;
+    z-index: 1;
+    transition: height 0.4s ease;
+    display: block;
+  }
+
+  .timeline-step {
+    position: relative;
+    padding-left: 15px;
+    margin-bottom: 50px;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.5s ease-out, transform 0.5s ease-out;
+  }
+
+  .timeline-step.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .timeline-step::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: -2.3%;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    z-index: 2;
+    background-image: url('https://cdn.shopify.com/s/files/1/0588/0260/2097/files/Group_1321318210.svg?v=1754632743');
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+  }
+    .timeline-content .benefit-title{
+        color: #333333B2;
+        font-size: 16px;
+        line-height: 150%;
+        text-transform: uppercase;
+        font-weight: 400;
+        font-family: Sofia Pro;
+        margin: 0 0 20px;
+    }
+    .timeline-step h3 {
+        font-size: 24px;
+        color: #333333;
+        line-height: 150%;
+        font-family: MADE Mirage;
+        font-weight: 500;
+        margin: 0 0 6px;
+    }
+
+  .timeline-step p {
+    color: #333333CC;
+    font-size: 16px;
+    line-height: 150%;
+    font-family: Sofia Pro;
+    font-weight: 400;
+    max-width: 60%;
+    margin: 0;
+  }
+
+.timeline-image {
+  flex: 1;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  position: sticky;
+  top: 100px; /* Adjust as needed based on your layout */
+  height: fit-content;
+}
+  .timeline-image img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+  }
+@media (max-width: 1440px){
+    .timeline-wrapper{
+      gap: 80px;
+      padding-block: 70px;
+    }
+    .timeline-heading h2{
+      margin: 0 0 40px;
+    }
+    .timeline-step p {
+      max-width: 85%;
+    }
+    .timeline-content .benefit-title{
+      margin: 0 0 15px;
+    }
+    .timeline-step{
+        margin-bottom: 30px;
+    }
+}
+  @media (max-width: 1279px){
+    .timeline-wrapper{
+      padding-block: 50px;
+      gap: 50px;
+    }
+    .timeline-heading h2{
+      margin: 0 0 30px;
+    }
+    .timeline-step h3{
+      font-size: 22px;
+      margin: 0 0 2px;
+    }
+    .timeline-step{
+      margin-bottom: 25px;
+    }
+    .timeline-step p{
+      font-size: 14px;
+      max-width: 100%;
+    }
+    .timeline-content .benefit-title{
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+  }
+@media (max-width: 768px) {
+    .timeline-wrapper {
+      flex-direction: column-reverse;
+      gap: 30px;
+    }
+    .timeline-content,
+    .timeline-image {
+      padding: 0;
+    }
+    .timeline-step-group {
+      margin-left: 15px;
+    }
+    .timeline-line-fill {
+        position: absolute;
+        top: 1%;
+        left: -0.2%;
+    }
+    .timeline-image img {
+        width: 100% !important;
+    }
+    .timeline-heading h2{
+      margin: 0 0 40px;
+    }
+    .timeline-step h3{
+      font-size: 18px;
+    }
+    .timeline-step::before{
+        width: 14px;
+        height: 14px;
+        left: -2.9%;
+    }
+    .timeline-step:last-child{
+        margin-bottom: 0;
+    }
+}
+</style>
+
+<div class="timeline">
+  <section class="timeline-wrapper page-width">
+    <div class="timeline-image">
+      <img src="{{  section.settings.image | image_url }}" alt="Iron Fuels Power">
+    </div>
+    <div class="timeline-content">
+
+      <!-- Heading and Description Inside Timeline Content -->
+      <div class="timeline-heading">
+        <h2 letters-slide-up text-split>{{ section.settings.heading | replace: '&nbsp;', ' ' }}</h2>
+      </div>
+
+      <p class="benefit-title">Benefits of daily use</p>
+      <div class="timeline-step-group" id="timeline-step-group">
+        <div class="timeline-line-fill" id="timeline-line-fill" style="height: 569px;"></div>
+        {% for block in section.blocks %}
+            <div class="timeline-step {% if forloop.index0 %}{% else %}visible{% endif %}">
+            <h3>{{ block.settings.title }}</h3>
+            <p>{{ block.settings.description }}</p>
+            </div>
+        {% endfor %}
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const steps = document.querySelectorAll('.timeline-step');
+    const fill = document.getElementById('timeline-line-fill');
+    const group = document.getElementById('timeline-step-group');
+
+    function updateTimeline() {
+      let lastVisibleIndex = -1;
+
+      steps.forEach((step, index) => {
+        const rect = step.getBoundingClientRect();
+        const inView = rect.top < window.innerHeight * 0.55 && rect.bottom > 0;
+
+        if (inView) {
+          step.classList.add('visible');
+          lastVisibleIndex = index;
+        } else {
+          step.classList.remove('visible');
+        }
+      });
+
+      if (lastVisibleIndex >= 0) {
+        const lastStep = steps[lastVisibleIndex];
+        const groupTop = group.getBoundingClientRect().top + window.scrollY;
+        const bulletOffset = lastStep.offsetTop + 6;
+        fill.style.height = bulletOffset + 'px';
+      } else {
+        fill.style.height = '0px';
+      }
+    }
+
+    window.addEventListener('scroll', updateTimeline);
+    window.addEventListener('resize', updateTimeline);
+    updateTimeline();
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Timeline Scroll Section",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Left Side Image"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Three Clinically Backed Benefits. One Simple Routine."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "benefit",
+      "name": "Benefit Point",
+      "settings": [
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ],
+  "presets": [{ "name": "Timeline Scroll Section" }]
+}
+{% endschema %}
